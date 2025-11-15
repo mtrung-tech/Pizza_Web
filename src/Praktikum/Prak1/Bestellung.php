@@ -1,4 +1,3 @@
-<html lang="de">
 <?php
 require_once 'head.php';
 require_once 'header.php';
@@ -11,7 +10,7 @@ require_once 'header.php';
 
     <article>
         <figure>
-            <img src="Images/Pizzas_m.jpg"  width="120" />
+            <img src="Images/Pizzas_m.jpg" alt="Pizza Margherita" width="120" height="120" />
         </figure>
         <h3>Margherita</h3>
         <p>8,57 €</p>
@@ -19,7 +18,7 @@ require_once 'header.php';
 
     <article>
         <figure>
-            <img src="Images/Pizzas_v.jpg"  width="120" />
+            <img src="Images/Pizzas_v.jpg" alt="Pizza Vegetaria" width="120" height="120" />
         </figure>
         <h3>Vegetaria</h3>
         <p>10,35 €</p>
@@ -27,16 +26,15 @@ require_once 'header.php';
 
     <article>
         <figure>
-            <img src="Images/Pizzas_s.jpg"  width="120" />
+            <img src="Images/Pizzas_s.jpg" alt="Pizza Salami" width="120" height="120" />
         </figure>
         <h3>Salami</h3>
         <p>12,50 €</p>
     </article>
 
-
     <article>
         <figure>
-            <img src="Images/Pizzas_h.jpg" alt="Pizza Hawaii" width="120"/>
+            <img src="Images/Pizzas_h.jpg" alt="Pizza Hawaii" width="120" height="120" />
         </figure>
         <h3>Hawaii</h3>
         <p>11,99 €</p>
