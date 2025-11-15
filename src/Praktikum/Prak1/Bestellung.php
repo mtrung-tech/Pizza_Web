@@ -58,7 +58,7 @@ require_once 'header.php';
 
         <fieldset>
             <legend>Lieferadresse</legend>
-            <input id="adresse" name="adresse" type="text" placeholder="Ihre Adresse" />
+            <input id="adresse" name="adresse" type="text" placeholder="Ihre Adresse" required />
         </fieldset>
 
         <p>
