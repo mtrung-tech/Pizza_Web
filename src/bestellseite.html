@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <!-- für später: CSS include -->
+    <!-- <link rel="stylesheet" href="XXX.css"/> -->
+    <!-- für später: JavaScript include -->
+    <!-- <script src="XXX.js" defer></script> -->
+    <title>Bestellung</title>
+</head>
+<body>
+    <h1>Bestellung</h1>
+    
+    <h2>Speisekarte</h2>
+    
+    <article>
+        <h3>Pizza Salami</h3>
+        <p>- 8,57€ -</p>
+    </article>
+    
+    <article>
+        <h3>Pizza Vegetaria</h3>
+        <p>- 12,5€ -</p>
+    </article>
+    
+    <article>
+        <h3>Pizza Schinken</h3>
+        <p>- 11,99€ -</p>
+    </article>
+    
+    <h2>Warenkorb</h2>
+    
+    <form>
+        <label for="adresse">Adresse eingeben</label>
+        <input type="text" id="adresse" name="adresse">
+        
+        <fieldset>
+            <legend>Pizza Auswahl</legend>
+            <label>
+                <input type="checkbox" name="pizza" value="salami">
+                Salami
+            </label>
+            <label>
+                <input type="checkbox" name="pizza" value="schinken">
+                Schinken
+            </label>
+            <label>
+                <input type="checkbox" name="pizza" value="vegetaria">
+                Vegetaria
+            </label>
+        </fieldset>
+        
+        <p>Gesamtpreis: 32,55€</p>
+        
+        <button type="button">Auswahl löschen</button>
+        <button type="button">Alles löschen</button>
+        <button type="submit">Bestellen</button>
+    </form>
+    
+    <footer>
+        <p><em>Ohne Styling und mit statischen Daten</em></p>
+    </footer>
+</body>
+</html>

@@ -4,50 +4,37 @@ require_once 'App/Model/IndexModel.php';
 
 class IndexController extends BaseController {
     /**
-     * Process incoming HTTP request data (GET, POST, etc.).
-     *
-     * @return void
+     * Process incoming HTTP request data (not needed for home page)
      */
     public function processData(): void {
-         /**
-        * Example usage 
-        * $model = new IndexModel();
-        * $data = $model->create();
-        * $data = $model->update();
-        */
+        // No data processing needed for home page
     }
 
     /**
-     * Retrieve all data necessary for the response.
-     *
-     * @return array Data array (associative or indexed) to be used in generateResponse
+     * Get data for home page
      */
     private function getData(): array {
-        /**
-        * Example usage
-        * $model = new IndexModel();
-        * $data = $model->getAll();
-        * $data = $model->getById();
-        */
-        $data = ['example_string' => 'Lorem ipsum dolor sit amet', 'example_int' => 42, 'example_array' => [1, 2]];
-        return $data;
+        return [
+            'title' => 'Willkommen beim Pizzaservice!',
+            'pages' => [
+                ['url' => 'bestellung.php', 'name' => 'Speisekarte', 'description' => 'Pizza bestellen'],
+                ['url' => 'kunde.php', 'name' => 'Lieferstatus', 'description' => 'Bestellstatus ansehen'],
+                ['url' => 'baecker.php', 'name' => 'Bäcker', 'description' => 'Pizzen vorbereiten'],
+                ['url' => 'fahrer.php', 'name' => 'Fahrer', 'description' => 'Lieferungen verwalten']
+            ]
+        ];
     }
 
     /**
-     * Generate the full response output.
-     * This method may output HTML, JSON, or other formats as needed.
-     *
-     * @return void
+     * Generate HTML response
      */
     public function generateResponse(): void {
         $data = $this->getData();
-        $this->renderHtml('App/View/index.view.php', ['data' => $data]);
+        $this->renderHtml('App/View/index.view.php', $data);
     }
 
     /**
-     * Handles the full request lifecycle
-     *
-     * @return void
+     * Handle the full request lifecycle
      */
     public function handleRequest(): void {
         $this->processData();

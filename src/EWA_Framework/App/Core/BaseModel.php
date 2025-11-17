@@ -17,15 +17,10 @@ abstract class BaseModel
         // This code switches from the the local installation (XAMPP) to the docker installation 
         $host = gethostbyname('mariadb') !== 'mariadb' ? 'mariadb' : 'localhost';
         
-        // TODO: Replace these placeholders with your actual database credentials
+        // Database credentials for pizzaservice
         $user = 'public';
         $password = 'public';
-        $database = 'YOUR_DATABASE'; 
-
-        if ($database === 'YOUR_DATABASE') {
-            echo '<h2>⚠️ Please set your database credentials in BaseModel.php before continuing.</h2>';
-            exit;
-        }
+        $database = 'pizzaservice';
 
         $this->db = new MySQLi($host, $user, $password, $database);
 
