@@ -5,8 +5,8 @@
   <section>
     <h2>Pizzabäcker</h2>
     <form action="https://echo.hofmann-thomas.de" method="post">
-      <table cellpadding="6" cellspacing="0">
-        <thead style="background-color: #ddd;">
+      <table>
+        <thead>
           <tr>
             <th>Pizza</th>
             <th>bestellt</th>
@@ -17,21 +17,21 @@
         <tbody>
           <tr>
             <td>Margherita</td>
-            <td><input type="radio" name="marg" checked/></td>
-            <td><input type="radio" name="marg" /></td>
-            <td><input type="radio" name="marg" /></td>
+            <td><input type="radio" name="marg" value="bestellt" checked></td>
+            <td><input type="radio" name="marg" value="im_ofen"></td>
+            <td><input type="radio" name="marg" value="fertig"></td>
           </tr>
           <tr>
             <td>Salami</td>
-            <td><input type="radio" name="salami" checked/></td>
-            <td><input type="radio" name="salami" /></td>
-            <td><input type="radio" name="salami" /></td>
+            <td><input type="radio" name="salami" value="bestellt" checked></td>
+            <td><input type="radio" name="salami" value="im_ofen"></td>
+            <td><input type="radio" name="salami" value="fertig"></td>
           </tr>
           <tr>
             <td>Hawaii</td>
-            <td><input type="radio" name="hawaii" checked/></td>
-            <td><input type="radio" name="hawaii" /></td>
-            <td><input type="radio" name="hawaii" /></td>
+            <td><input type="radio" name="hawaii" value="bestellt" checked></td>
+            <td><input type="radio" name="hawaii" value="im_ofen"></td>
+            <td><input type="radio" name="hawaii" value="fertig"></td>
           </tr>
         </tbody>
       </table>
