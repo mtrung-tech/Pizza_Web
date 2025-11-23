@@ -1,7 +1,7 @@
 <footer>
-    <p>
-        &copy; <?= date('Y') ?> EWA_Framework.
-    </p>
+    <p><em>Impressum</em></p>
+    <p><em>Allergene</em></p>
+    <p>&copy; <?= date('Y') ?> Pizzeria</p>
 </footer>
 </body>
 </html>
