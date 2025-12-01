@@ -38,7 +38,7 @@ require 'partials/header.php';
     </section>
 
     <section aria-labelledby="warenkorb">
-        <h2 id="warenkorb">Warenkorb</h2>
+        <h2 id="warenkorb-heading">Warenkorb</h2>
 
         <form action="bestellung.php" method="post">
             <p><em>Hinweis: Halten Sie Strg (Windows) oder Cmd (Mac) gedrückt, um mehrere Pizzas auszuwählen.</em></p>
