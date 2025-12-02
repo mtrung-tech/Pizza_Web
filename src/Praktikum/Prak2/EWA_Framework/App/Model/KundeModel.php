@@ -39,6 +39,42 @@ class KundeModel extends BaseModel
     }
 
     /**
+     * Get ordered articles for a specific order (filtered by ordering_id)
+     * Used for session-based customer view
+     *
+     * @param int $orderingId The order ID from session
+     * @return array Ordered articles for this specific order
+     */
+    public function getOrderedArticlesByOrderId(int $orderingId): array
+    {
+        $query = "
+            SELECT 
+                o.ordering_id,
+                o.address,
+                o.ordering_time,
+                a.name as article_name,
+                oa.status,
+                oa.ordered_article_id
+            FROM ordering o
+            JOIN ordered_article oa ON o.ordering_id = oa.ordering_id
+            JOIN article a ON oa.article_id = a.article_id
+            WHERE o.ordering_id = ?
+            ORDER BY a.name
+        ";
+        
+        $stmt = $this->db->prepare($query);
+        $stmt->bind_param("i", $orderingId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        
+        if (!$result) {
+            return [];
+        }
+        
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
+
+    /**
      * Get status text based on status code
      *
      * @param int $status Status code (0-3)

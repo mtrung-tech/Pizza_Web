@@ -6,6 +6,7 @@ class BaeckerController extends BaseController
 {
     /**
      * Process status updates from baker
+     * Security: Input validation for status values
      */
     public function processData(): void
     {
@@ -14,18 +15,31 @@ class BaeckerController extends BaseController
             
             foreach ($_POST as $key => $value) {
                 if (strpos($key, 'pizza_') === 0) {
-                    $orderedArticleId = (int)str_replace('pizza_', '', $key);
+                    // Validate and sanitize ordered_article_id
+                    $orderedArticleId = filter_var(
+                        str_replace('pizza_', '', $key), 
+                        FILTER_VALIDATE_INT
+                    );
+                    
+                    if ($orderedArticleId === false || $orderedArticleId <= 0) {
+                        continue; // Skip invalid IDs
+                    }
+                    
+                    // Validate status value (only allow valid statuses)
                     $status = match($value) {
                         'bestellt' => 0,
                         'im_ofen' => 1,
                         'fertig' => 2,
-                        default => 0
+                        default => null
                     };
-                    $model->updatePizzaStatus($orderedArticleId, $status);
+                    
+                    if ($status !== null) {
+                        $model->updatePizzaStatus($orderedArticleId, $status);
+                    }
                 }
             }
             
-            // Redirect to refresh the page
+            // Redirect to refresh the page (PRG Pattern)
             header('Location: baecker.php');
             exit;
         }

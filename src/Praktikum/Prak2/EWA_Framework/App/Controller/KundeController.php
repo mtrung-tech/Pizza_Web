@@ -9,17 +9,27 @@ class KundeController extends BaseController
      */
     public function processData(): void
     {
-        // No data processing needed for customer status view
+        // Start session if not already started
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
     }
 
     /**
-     * Get all ordered articles with status
-     * Note: Shows ALL pizzas from all orders (customer filtering via sessions in next exercise)
+     * Get all ordered articles with status for the current customer's order
+     * Filters by ordering_id stored in session
      */
     private function getData(): array
     {
         $model = new KundeModel();
-        $orders = $model->getAllOrderedArticles();
+        
+        // Check if customer has an active order in session
+        if (!isset($_SESSION['ordering_id'])) {
+            return ['orderItems' => [], 'hasOrder' => false];
+        }
+        
+        $orderingId = $_SESSION['ordering_id'];
+        $orders = $model->getOrderedArticlesByOrderId($orderingId);
         
         // Add status text to each order item
         $orderItems = [];
@@ -32,7 +42,7 @@ class KundeController extends BaseController
             ];
         }
         
-        return ['orderItems' => $orderItems];
+        return ['orderItems' => $orderItems, 'hasOrder' => true];
     }
 
     /**
