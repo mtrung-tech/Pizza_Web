@@ -14,9 +14,11 @@ require 'partials/header.php';
             </p>
         <?php endif; ?>
         
-        <p><em>Hinweis: Aktuell werden alle bestellten Pizzen angezeigt. Die Einschränkung auf den jeweiligen Kunden erfolgt in der nächsten Übung durch Sessions.</em></p>
-        
-        <?php if (empty($orderItems)): ?>
+        <?php if (!$hasOrder): ?>
+            <p style="color: #856404; background-color: #fff3cd; padding: 10px; border-radius: 5px; border: 1px solid #ffeaa7;">
+                Sie haben noch keine Bestellung aufgegeben. Bitte bestellen Sie zuerst eine Pizza.
+            </p>
+        <?php elseif (empty($orderItems)): ?>
             <p>Keine Bestellungen vorhanden.</p>
         <?php else: ?>
             <?php foreach ($orderItems as $item): ?>

@@ -6,6 +6,7 @@ class FahrerController extends BaseController
 {
     /**
      * Process status updates and deletions from driver
+     * Security: Input validation for order IDs and status values
      */
     public function processData(): void
     {
@@ -14,21 +15,37 @@ class FahrerController extends BaseController
             
             // Handle delete requests
             if (isset($_POST['delete_order'])) {
-                $orderingId = (int)$_POST['delete_order'];
-                $model->deleteCompletedOrder($orderingId);
+                $orderingId = filter_var($_POST['delete_order'], FILTER_VALIDATE_INT);
+                
+                if ($orderingId !== false && $orderingId > 0) {
+                    $model->deleteCompletedOrder($orderingId);
+                }
             }
             // Handle status updates
             else {
                 foreach ($_POST as $key => $value) {
                     if (strpos($key, 'order_') === 0) {
-                        $orderingId = (int)str_replace('order_', '', $key);
+                        // Validate and sanitize ordering_id
+                        $orderingId = filter_var(
+                            str_replace('order_', '', $key), 
+                            FILTER_VALIDATE_INT
+                        );
+                        
+                        if ($orderingId === false || $orderingId <= 0) {
+                            continue; // Skip invalid IDs
+                        }
+                        
+                        // Validate status value (only allow valid statuses)
                         $status = match($value) {
                             'fertig' => 2,
                             'unterwegs' => 3,
                             'geliefert' => 4,
-                            default => 2
+                            default => null
                         };
-                        $model->updateOrderStatus($orderingId, $status);
+                        
+                        if ($status !== null) {
+                            $model->updateOrderStatus($orderingId, $status);
+                        }
                     }
                 }
             }
