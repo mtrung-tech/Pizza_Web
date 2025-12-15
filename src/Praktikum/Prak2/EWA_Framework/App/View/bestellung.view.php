@@ -65,3 +65,4 @@ require 'partials/header.php';
 </main>
 
 <?php require 'partials/footer.php'; ?>
+
