@@ -3,6 +3,7 @@ $pageTitle = "Lieferstatus - Pizzeria";
 require 'partials/head.php';
 require 'partials/header.php';
 ?>
+<link rel="stylesheet" href="assets/css/kunde.css">
 
 <main>
     <section>
