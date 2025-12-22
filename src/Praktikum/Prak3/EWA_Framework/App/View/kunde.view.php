@@ -4,6 +4,7 @@ require 'partials/head.php';
 require 'partials/header.php';
 ?>
 <link rel="stylesheet" href="assets/css/kunde.css">
+<script src="assets/js/customer.js" defer></script>
 
 <main>
     <section>
@@ -22,13 +23,15 @@ require 'partials/header.php';
         <?php elseif (empty($orderItems)): ?>
             <p>Keine Bestellungen vorhanden.</p>
         <?php else: ?>
-            <?php foreach ($orderItems as $item): ?>
-                <p>
-                    <strong><?= htmlspecialchars($item['article_name']) ?></strong>: 
-                    <?= htmlspecialchars($item['status_text']) ?>
-                    <em>(<?= htmlspecialchars($item['address']) ?>)</em>
-                </p>
-            <?php endforeach; ?>
+            <div id="order-status">
+                <?php foreach ($orderItems as $item): ?>
+                    <p data-ordered-article-id="<?= $item['ordered_article_id'] ?>">
+                        <strong><?= htmlspecialchars($item['article_name']) ?></strong>: 
+                        <span class="status-text"><?= htmlspecialchars($item['status_text']) ?></span>
+                        <em>(<?= htmlspecialchars($item['address']) ?>)</em>
+                    </p>
+                <?php endforeach; ?>
+            </div>
         <?php endif; ?>
         
         <p>
