@@ -1,0 +1,115 @@
+
+
+main.kunde-main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.order-card {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr;
+    gap: 1rem;
+    background-color: #ffe6f0;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid #e39eb6; 
+}
+
+
+
+.order-info h3 {
+    margin: 0 0 0.5rem;
+}
+
+.order-info p {
+    margin: 0.2rem 0;
+}
+
+.order-items-title {
+    margin: 0 0 0.5rem;
+    font-weight: bold;
+}
+
+
+.order-items li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-size: 0.9rem;
+}
+
+
+
+
+
+.kunde-actions {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+@media (max-width: 800px) {
+    .order-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+.order-items-table {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.order-items-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    margin-bottom: 4px;
+}
+
+.order-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: block;
+}
+
+
+.order-item-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 0.5rem;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-size: 0.9rem;
+}
+
+.order-item-name {
+    font-weight: bold;
+}
+
+.order-item-price {
+    text-align: right;
+}
+
+.order-item-status {
+    text-align: right;
+    font-style: italic;
+}
+
