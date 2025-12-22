@@ -11,7 +11,7 @@ require 'partials/header.php';
         <?php if (empty($orders)): ?>
             <p>Keine Bestellungen zur Auslieferung vorhanden.</p>
         <?php else: ?>
-            <form action="fahrer.php" method="post">
+            <form id="fahrerForm" action="fahrer.php" method="post">
                 <?php foreach ($orders as $order): ?>
                     <fieldset>
                         <legend>
@@ -21,16 +21,25 @@ require 'partials/header.php';
                         <p><?= htmlspecialchars(implode(', ', $order['articles'])) ?></p>
                         
                         <label>
-                            <input type="radio" name="order_<?= $order['ordering_id'] ?>" value="fertig" 
-                                <?= $order['status'] == 2 ? 'checked' : '' ?>> fertig
+                            <input type="radio" 
+                                   name="order_<?= $order['ordering_id'] ?>" 
+                                   value="fertig" 
+                                   onclick="document.forms['fahrerForm'].submit();"
+                                   <?= $order['status'] == 2 ? 'checked' : '' ?>> fertig
                         </label>
                         <label>
-                            <input type="radio" name="order_<?= $order['ordering_id'] ?>" value="unterwegs" 
-                                <?= $order['status'] == 3 ? 'checked' : '' ?>> unterwegs
+                            <input type="radio" 
+                                   name="order_<?= $order['ordering_id'] ?>" 
+                                   value="unterwegs" 
+                                   onclick="document.forms['fahrerForm'].submit();"
+                                   <?= $order['status'] == 3 ? 'checked' : '' ?>> unterwegs
                         </label>
                         <label>
-                            <input type="radio" name="order_<?= $order['ordering_id'] ?>" value="geliefert" 
-                                <?= $order['status'] == 4 ? 'checked' : '' ?>> geliefert
+                            <input type="radio" 
+                                   name="order_<?= $order['ordering_id'] ?>" 
+                                   value="geliefert" 
+                                   onclick="document.forms['fahrerForm'].submit();"
+                                   <?= $order['status'] == 4 ? 'checked' : '' ?>> geliefert
                         </label>
                         
                         <?php if ($order['status'] == 4): ?>
@@ -44,8 +53,6 @@ require 'partials/header.php';
                         <?php endif; ?>
                     </fieldset>
                 <?php endforeach; ?>
-                
-                <p><button type="submit">Status senden</button></p>
             </form>
         <?php endif; ?>
     </section>

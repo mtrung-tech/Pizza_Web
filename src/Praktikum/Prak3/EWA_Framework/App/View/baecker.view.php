@@ -11,7 +11,7 @@ require 'partials/header.php';
         <?php if (empty($pizzas)): ?>
             <p>Keine Pizzen in Vorbereitung.</p>
         <?php else: ?>
-            <form action="baecker.php" method="post">
+            <form id="baeckerForm" action="baecker.php" method="post">
                 <table>
                     <thead>
                         <tr>
@@ -33,25 +33,27 @@ require 'partials/header.php';
                                     <input type="radio" 
                                            name="pizza_<?= $pizza['ordered_article_id'] ?>" 
                                            value="bestellt" 
+                                           onclick="document.forms['baeckerForm'].submit();"
                                            <?= $pizza['status'] == 0 ? 'checked' : '' ?>>
                                 </td>
                                 <td>
                                     <input type="radio" 
                                            name="pizza_<?= $pizza['ordered_article_id'] ?>" 
                                            value="im_ofen" 
+                                           onclick="document.forms['baeckerForm'].submit();"
                                            <?= $pizza['status'] == 1 ? 'checked' : '' ?>>
                                 </td>
                                 <td>
                                     <input type="radio" 
                                            name="pizza_<?= $pizza['ordered_article_id'] ?>" 
                                            value="fertig" 
+                                           onclick="document.forms['baeckerForm'].submit();"
                                            <?= $pizza['status'] == 2 ? 'checked' : '' ?>>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
-                <p><button type="submit">Aktualisieren</button></p>
             </form>
         <?php endif; ?>
     </section>
