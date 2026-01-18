@@ -68,22 +68,17 @@ class BestellungController extends BaseController
 
     private function getData(): array
     {
-        // Alte View erwartet "articles"
-        $articles = $this->model->getAll();
+        $pizzas = $this->model->getAll();
 
         return [
-            'pageTitle' => 'Bestellung',
-            'articles'  => $articles,
-            // damit die View error anzeigen kann
-            'message'   => ($_GET['message'] ?? null),
+            'pizzas' => $pizzas
         ];
     }
 
     public function generateResponse(): void
     {
-        // Alte View erwartet ['data' => ...]
         $data = $this->getData();
-        $this->renderHtml('App/View/Bestellung.view.php', ['data' => $data]);
+        $this->renderHtml('App/View/bestellung.view.php', $data);
     }
 
     public function handleRequest(): void
