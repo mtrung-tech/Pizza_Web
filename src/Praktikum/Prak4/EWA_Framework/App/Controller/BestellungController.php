@@ -68,10 +68,10 @@ class BestellungController extends BaseController
 
     private function getData(): array
     {
-        $pizzas = $this->model->getAll();
+        $articles = $this->model->getAll();
 
         return [
-            'pizzas' => $pizzas
+            'articles' => $articles
         ];
     }
 

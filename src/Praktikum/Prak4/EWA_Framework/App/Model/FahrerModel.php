@@ -50,6 +50,12 @@ class FahrerModel extends BaseModel
             }
             $orders[$orderId]['articles'][] = $row['article_name'];
             $orders[$orderId]['total_price'] += $row['price'];
+            
+            // Use the minimum status (earliest in the process) for the whole order
+            // This ensures all pizzas must reach the same status before the order advances
+            if ($row['status'] < $orders[$orderId]['status']) {
+                $orders[$orderId]['status'] = $row['status'];
+            }
         }
         
         return array_values($orders);
