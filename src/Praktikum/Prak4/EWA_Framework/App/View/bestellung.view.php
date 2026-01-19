@@ -1,8 +1,6 @@
 <?php
-/** @var array $data */
-$pageTitle = $data['pageTitle'] ?? 'Bestellung';
-$articles  = $data['articles'] ?? [];
-$message   = $_GET['message'] ?? ($data['message'] ?? null);
+$pageTitle = $pageTitle ?? 'Bestellung';
+$message   = $_GET['message'] ?? null;
 
 $title = $pageTitle;
 
@@ -22,7 +20,7 @@ require_once __DIR__ . '/partials/header.php';
             </p>
         <?php endif; ?>
 
-        <?php if (empty($articles)): ?>
+        <?php if (!isset($articles) || empty($articles)): ?>
             <p>Derzeit sind keine Artikel verfügbar.</p>
         <?php else: ?>
             <?php foreach ($articles as $article): ?>
@@ -43,6 +41,10 @@ require_once __DIR__ . '/partials/header.php';
                                 tabindex="0"
                                 title="Pizza zum Warenkorb hinzufügen"
                             />
+                        <?php else: ?>
+                            <div style="width: 120px; height: 120px; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                                No Image
+                            </div>
                         <?php endif; ?>
                     </figure>
 
