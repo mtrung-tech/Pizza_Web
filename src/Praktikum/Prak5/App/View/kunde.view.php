@@ -25,10 +25,10 @@ require 'partials/header.php';
         <?php else: ?>
             <div id="order-status">
                 <?php foreach ($orderItems as $item): ?>
-                    <p data-ordered-article-id="<?= $item['ordered_article_id'] ?>">
-                        <strong><?= htmlspecialchars($item['article_name']) ?></strong>: 
-                        <span class="status-text"><?= htmlspecialchars($item['status_text']) ?></span>
-                        <em>(<?= htmlspecialchars($item['address']) ?>)</em>
+                    <p data-ordered-article-id="<?= $item['ordered_article_id'] ?? '' ?>">
+                        <strong><?= htmlspecialchars($item['article_name'] ?? 'Unbekannt') ?></strong>: 
+                        <span class="status-text"><?= htmlspecialchars($item['status_text'] ?? 'unbekannt') ?></span>
+                        <em>(<?= htmlspecialchars($item['address'] ?? '') ?>)</em>
                     </p>
                 <?php endforeach; ?>
             </div>

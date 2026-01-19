@@ -38,7 +38,8 @@ class KundeController extends BaseController
                 'article_name' => $order['article_name'],
                 'status' => $order['status'],
                 'status_text' => $model->getStatusText($order['status']),
-                'address' => $order['address']
+                'address' => $order['address'],
+                'ordered_article_id' => $order['ordered_article_id']
             ];
         }
         
