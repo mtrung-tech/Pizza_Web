@@ -14,52 +14,53 @@ class FahrerModel extends BaseModel
      * @return array List of orders grouped by ordering_id
      */
     public function getDeliveryOrders(): array
-    {
-        $query = "
-            SELECT 
-                o.ordering_id,
-                o.address,
-                oa.ordered_article_id,
-                oa.status,
-                a.name as article_name,
-                a.price
-            FROM ordering o
-            JOIN ordered_article oa ON o.ordering_id = oa.ordering_id
-            JOIN article a ON oa.article_id = a.article_id
-            WHERE oa.status >= 2 AND oa.status <= 4
-            ORDER BY o.ordering_time DESC, o.ordering_id
-        ";
-        
-        $result = $this->db->query($query);
-        
-        if (!$result) {
-            return [];
+{
+    $query = "
+        SELECT 
+            o.ordering_id,
+            o.address,
+            oa.ordered_article_id,
+            oa.status,
+            a.name as article_name,
+            a.price
+        FROM ordering o
+        JOIN ordered_article oa ON o.ordering_id = oa.ordering_id
+        JOIN article a ON oa.article_id = a.article_id
+        WHERE o.ordering_id IN (
+            SELECT ordering_id
+            FROM ordered_article
+            GROUP BY ordering_id
+            HAVING MIN(status) >= 2
+        )
+        ORDER BY o.ordering_time DESC, o.ordering_id
+    ";
+
+    $result = $this->db->query($query);
+    if (!$result) return [];
+
+    $orders = [];
+    while ($row = $result->fetch_assoc()) {
+        $orderId = (int)$row['ordering_id'];
+        if (!isset($orders[$orderId])) {
+            $orders[$orderId] = [
+                'ordering_id' => $orderId,
+                'address' => $row['address'],
+                'articles' => [],
+                'total_price' => 0,
+                'status' => (int)$row['status'],
+            ];
         }
-        
-        $orders = [];
-        while ($row = $result->fetch_assoc()) {
-            $orderId = $row['ordering_id'];
-            if (!isset($orders[$orderId])) {
-                $orders[$orderId] = [
-                    'ordering_id' => $orderId,
-                    'address' => $row['address'],
-                    'articles' => [],
-                    'total_price' => 0,
-                    'status' => $row['status']
-                ];
-            }
-            $orders[$orderId]['articles'][] = $row['article_name'];
-            $orders[$orderId]['total_price'] += $row['price'];
-            
-            // Use the minimum status (earliest in the process) for the whole order
-            // This ensures all pizzas must reach the same status before the order advances
-            if ($row['status'] < $orders[$orderId]['status']) {
-                $orders[$orderId]['status'] = $row['status'];
-            }
+        $orders[$orderId]['articles'][] = $row['article_name'];
+        $orders[$orderId]['total_price'] += (float)$row['price'];
+
+        if ((int)$row['status'] < $orders[$orderId]['status']) {
+            $orders[$orderId]['status'] = (int)$row['status'];
         }
-        
-        return array_values($orders);
     }
+
+    return array_values($orders);
+}
+
 
     /**
      * Update the status of all articles in an order
@@ -68,13 +69,31 @@ class FahrerModel extends BaseModel
      * @param int $status New status (2=fertig, 3=unterwegs, 4=geliefert)
      * @return bool Success status
      */
-    public function updateOrderStatus(int $orderingId, int $status): bool
-    {
-        $stmt = $this->db->prepare("UPDATE ordered_article SET status = ? WHERE ordering_id = ?");
-        $stmt->bind_param("ii", $status, $orderingId);
-        
-        return $stmt->execute();
+   public function updateOrderStatus(int $orderingId, int $status): bool
+{
+    if ($status === 3 || $status === 4) {
+        $check = $this->db->prepare("
+            SELECT MIN(status) AS min_status
+            FROM ordered_article
+            WHERE ordering_id = ?
+        ");
+        $check->bind_param("i", $orderingId);
+        $check->execute();
+        $row = $check->get_result()->fetch_assoc();
+
+        if (!$row || (int)$row['min_status'] < 2) {
+            return false;
+        }
     }
+
+    $stmt = $this->db->prepare("
+        UPDATE ordered_article
+        SET status = ?
+        WHERE ordering_id = ?
+    ");
+    $stmt->bind_param("ii", $status, $orderingId);
+    return $stmt->execute();
+}
 
     /**
      * Delete a completed order (status = 4)

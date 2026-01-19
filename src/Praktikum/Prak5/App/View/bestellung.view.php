@@ -9,7 +9,7 @@ require_once __DIR__ . '/partials/header.php';
 ?>
 <link rel="stylesheet" href="assets/css/bestellung.css">
 
-<main class="Bestellung layout">
+<main class="bestellung layout">
 
     <section class="speisekarte" aria-labelledby="speisekarte">
         <h2 id="speisekarte">Speisekarte</h2>
