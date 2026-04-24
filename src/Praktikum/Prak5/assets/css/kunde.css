@@ -1,115 +1,140 @@
-
-
-main.kunde-main {
-    max-width: 1000px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+main.kunde-main,
+main:has(#order-status) {
+    width: min(960px, calc(100% - 2rem));
 }
 
+#order-status {
+    display: grid;
+    gap: 0.85rem;
+}
 
+#order-status p {
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) auto minmax(160px, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-left: 5px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.status-text {
+    display: inline-flex;
+    justify-content: center;
+    min-width: 110px;
+    padding: 0.28rem 0.7rem;
+    color: #14553f;
+    background: var(--color-accent-soft);
+    border: 1px solid #b7dacb;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+#order-status em {
+    color: var(--color-muted);
+    font-style: normal;
+    text-align: right;
+}
 
 .order-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+    display: grid;
+    gap: 1rem;
 }
 
 .order-card {
     display: grid;
-    grid-template-columns: 1.2fr 1.5fr;
+    grid-template-columns: minmax(180px, 0.9fr) minmax(0, 1.4fr);
     gap: 1rem;
-    background-color: #ffe6f0;
-    border-radius: 8px;
-    padding: 1rem 1.5rem;
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.05);
-    border-left: 4px solid #e39eb6; 
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-left: 5px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
 }
 
-
-
 .order-info h3 {
-    margin: 0 0 0.5rem;
+    margin-bottom: 0.45rem;
 }
 
 .order-info p {
     margin: 0.2rem 0;
+    color: var(--color-muted);
 }
 
 .order-items-title {
     margin: 0 0 0.5rem;
-    font-weight: bold;
+    font-family: var(--font-heading);
+    font-weight: 700;
 }
 
-
-.order-items li {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 4px 0;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-    font-size: 0.9rem;
+.order-items {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-
-
-
-
-.kunde-actions {
-    margin-top: 2rem;
-    text-align: center;
+.order-items li,
+.order-item-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.92rem;
 }
 
-@media (max-width: 800px) {
-    .order-card {
-        grid-template-columns: 1fr;
-    }
-}
-
-.order-items-table {
-    width: 100%;
-    margin-top: 0.5rem;
+.order-items li:last-child,
+.order-item-row:last-child {
+    border-bottom: 0;
 }
 
 .order-items-header {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
-    font-weight: bold;
-    font-size: 0.9rem;
-    padding-bottom: 4px;
-    border-bottom: 1px solid rgba(0,0,0,0.1);
-    margin-bottom: 4px;
-}
-
-.order-items {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: block;
-}
-
-
-.order-item-row {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
     gap: 0.5rem;
-    padding: 4px 0;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-    font-size: 0.9rem;
+    padding-bottom: 0.4rem;
+    color: var(--color-muted);
+    border-bottom: 1px solid var(--color-line);
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
 .order-item-name {
-    font-weight: bold;
+    font-weight: 700;
 }
 
-.order-item-price {
+.order-item-price,
+.order-item-status {
     text-align: right;
 }
 
 .order-item-status {
-    text-align: right;
-    font-style: italic;
+    color: var(--color-accent);
+    font-weight: 700;
 }
 
+.kunde-actions {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    #order-status p,
+    .order-card {
+        grid-template-columns: 1fr;
+    }
+
+    #order-status em {
+        text-align: left;
+    }
+}

@@ -16,12 +16,12 @@ require_once __DIR__ . '/partials/header.php';
 
         <?php if ($message === 'error'): ?>
             <p class="message error">
-                ✗ Fehler: Bitte Adresse eingeben und mindestens eine Pizza auswählen!
+                &times; Fehler: Bitte Adresse eingeben und mindestens eine Pizza ausw&auml;hlen!
             </p>
         <?php endif; ?>
 
         <?php if (!isset($articles) || empty($articles)): ?>
-            <p>Derzeit sind keine Artikel verfügbar.</p>
+            <p class="empty-state">Derzeit sind keine Artikel verf&uuml;gbar.</p>
         <?php else: ?>
             <?php foreach ($articles as $article): ?>
                 <article class="menu-item"
@@ -39,20 +39,20 @@ require_once __DIR__ . '/partials/header.php';
                                 class="menu-item-image add-to-cart-image"
                                 role="button"
                                 tabindex="0"
-                                title="Pizza zum Warenkorb hinzufügen"
+                                title="Pizza zum Warenkorb hinzuf&uuml;gen"
                             />
                         <?php else: ?>
-                            <div style="width: 120px; height: 120px; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                            <div class="menu-item-placeholder">
                                 No Image
                             </div>
                         <?php endif; ?>
                     </figure>
 
                     <h3><?= htmlspecialchars($article['name']) ?></h3>
-                    <p><?= number_format((float)$article['price'], 2, ',', '.') ?> €</p>
+                    <p><?= number_format((float)$article['price'], 2, ',', '.') ?> &euro;</p>
 
                     <button type="button" class="add-to-cart">
-                        Pizza hinzufügen
+                        Pizza hinzuf&uuml;gen
                     </button>
                 </article>
             <?php endforeach; ?>
@@ -64,13 +64,13 @@ require_once __DIR__ . '/partials/header.php';
 
         <form action="bestellung.php" method="post" id="order-form">
             <div class="cart-box">
-                <h3>Ausgewählte Pizzen</h3>
+                <h3>Ausgew&auml;hlte Pizzen</h3>
 
                 <ul id="cart-items"></ul>
 
                 <p>
                     Summe:
-                    <strong id="cart-total">0,00 €</strong>
+                    <strong id="cart-total">0,00 &euro;</strong>
                 </p>
             </div>
 
@@ -88,7 +88,7 @@ require_once __DIR__ . '/partials/header.php';
             </fieldset>
 
             <p class="cart-buttons">
-                <button type="button" id="clear-cart">Alle löschen</button>
+                <button type="button" id="clear-cart">Alle l&ouml;schen</button>
                 <button
                     type="submit"
                     id="submit-order"
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const li = document.createElement('li');
 
             const text = document.createElement('span');
-            text.textContent = `${item.name} – ${item.price.toFixed(2).replace('.', ',')} €`;
+            text.textContent = `${item.name} - ${item.price.toFixed(2).replace('.', ',')} \u20ac`;
 
             const removeBtn = document.createElement('button');
             removeBtn.type = 'button';
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hiddenInputs.appendChild(input);
         });
 
-        cartTotal.textContent = total.toFixed(2).replace('.', ',') + ' €';
+        cartTotal.textContent = total.toFixed(2).replace('.', ',') + ' \u20ac';
         updateSubmitState();
     }
 

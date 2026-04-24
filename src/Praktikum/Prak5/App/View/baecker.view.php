@@ -1,15 +1,15 @@
 <?php
-$pageTitle = "Pizzabäcker - Pizzeria";
+$pageTitle = "Pizzabaecker - Pizzeria";
 require 'partials/head.php';
 require 'partials/header.php';
 ?>
 
-<main>
+<main class="workbench-page">
     <section>
-        <h2>Pizzabäcker</h2>
-        
+        <h2>Pizzab&auml;cker</h2>
+
         <?php if (empty($pizzas)): ?>
-            <p>Keine Pizzen in Vorbereitung.</p>
+            <p class="empty-state">Keine Pizzen in Vorbereitung.</p>
         <?php else: ?>
             <form id="baeckerForm" action="baecker.php" method="post">
                 <table>
@@ -27,26 +27,26 @@ require 'partials/header.php';
                         <?php foreach ($pizzas as $pizza): ?>
                             <tr>
                                 <td><strong>#<?= $pizza['ordering_id'] ?></strong></td>
-                                <td style="text-align: left;"><?= htmlspecialchars($pizza['address']) ?></td>
+                                <td class="address-cell"><?= htmlspecialchars($pizza['address']) ?></td>
                                 <td><strong><?= htmlspecialchars($pizza['article_name']) ?></strong></td>
                                 <td>
-                                    <input type="radio" 
-                                           name="pizza_<?= $pizza['ordered_article_id'] ?>" 
-                                           value="bestellt" 
+                                    <input type="radio"
+                                           name="pizza_<?= $pizza['ordered_article_id'] ?>"
+                                           value="bestellt"
                                            onclick="document.forms['baeckerForm'].submit();"
                                            <?= $pizza['status'] == 0 ? 'checked' : '' ?>>
                                 </td>
                                 <td>
-                                    <input type="radio" 
-                                           name="pizza_<?= $pizza['ordered_article_id'] ?>" 
-                                           value="im_ofen" 
+                                    <input type="radio"
+                                           name="pizza_<?= $pizza['ordered_article_id'] ?>"
+                                           value="im_ofen"
                                            onclick="document.forms['baeckerForm'].submit();"
                                            <?= $pizza['status'] == 1 ? 'checked' : '' ?>>
                                 </td>
                                 <td>
-                                    <input type="radio" 
-                                           name="pizza_<?= $pizza['ordered_article_id'] ?>" 
-                                           value="fertig" 
+                                    <input type="radio"
+                                           name="pizza_<?= $pizza['ordered_article_id'] ?>"
+                                           value="fertig"
                                            onclick="document.forms['baeckerForm'].submit();"
                                            <?= $pizza['status'] == 2 ? 'checked' : '' ?>>
                                 </td>
